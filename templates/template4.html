@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Resume - Template 4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #34495e;
+      --accent-color: #e74c3c;
+      --light-color: #ecf0f1;
+      --dark-color: #2c3e50;
+      --text-color: #2c3e50;
+      --text-light: #7f8c8d;
+      --border-color: #bdc3c7;
+      --timeline-color: #e74c3c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: #f5f7fa;
+      padding: 0;
+      margin: 0;
+    }
+
+    .resume {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Left Column */
+    .left-column {
+      background: var(--primary-color);
+      color: white;
+      padding: 40px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.1);
+      margin: 0 auto 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 2px;
+      background: var(--accent-color);
+    }
+
+    .contact-info {
+      margin: 30px 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+
+    .contact-item i {
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      color: white;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover i {
+      background: var(--accent-color);
+      transform: translateY(-3px);
+    }
+
+    .skills {
+      margin: 30px 0;
+    }
+
+    .section-title {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--accent-color);
+    }
+
+    .skill-item {
+      margin-bottom: 15px;
+    }
+
+    .skill-name {
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .skill-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-level {
+      height: 100%;
+      background: var(--accent-color);
+      border-radius: 3px;
+    }
+
+    .languages {
+      margin: 30px 0;
+    }
+
+    .language-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .language-name {
+      font-weight: 500;
+    }
+
+    .language-level {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Right Column */
+    .right-column {
+      padding: 50px 40px;
+      background: white;
+      position: relative;
+    }
+
+    .about {
+      margin-bottom: 40px;
+    }
+
+    .about p {
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .section-title.right {
+      color: var(--primary-color);
+    }
+
+    .section-title.right::after {
+      background: var(--accent-color);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+      margin-left: 15px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 100%;
+      background: var(--timeline-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--timeline-color);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-title {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .timeline-subtitle {
+      font-weight: 600;
+      color: var(--accent-color);
+      margin-bottom: 5px;
+      display: block;
+      font-size: 1rem;
+    }
+
+    .timeline-date {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--light-color);
+      padding: 3px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    .timeline-description {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .timeline-description ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .timeline-description li {
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .timeline-description li::before {
+      content: '•';
+      color: var(--accent-color);
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+
+    /* Projects Section */
+    .projects {
+      margin-top: 50px;
+    }
+
+    .project-item {
+      background: var(--light-color);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--accent-color);
+    }
+
+    .project-title {
+      font-family: 'Roboto Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+
+    .project-description {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .resume {
+        grid-template-columns: 1fr;
+      }
+      
+      .left-column {
+        text-align: center;
+      }
+      
+      .contact-item {
+        justify-content: center;
+      }
+      
+      .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .right-column {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .timeline-header {
+        flex-direction: column;
+      }
+      
+      .timeline-date {
+        margin-top: 5px;
+        display: inline-block;
+      }
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      
+      .resume {
+        box-shadow: none;
+        grid-template-columns: 300px 1fr;
+      }
+      
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <!-- Left Column -->
+    <div class="left-column">
+      <div class="profile">
+        <div class="profile-img">
+          <img src="https://via.placeholder.com/200" alt="Michael Johnson">
+        </div>
+        <h1 class="name">Michael Johnson</h1>
+        <p class="title">Senior Developer</p>
+      </div>
+      
+      <div class="contact-info">
+        <h3 class="section-title">Contact</h3>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>michael.j@example.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>(555) 123-4567</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Chicago, IL</span>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-github"></i>
+          <span>github.com/michaelj</span>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-linkedin"></i>
+          <span>linkedin.com/in/michaelj</span>
+        </div>
+      </div>
+      
+      <div class="skills">
+        <h3 class="section-title">Skills</h3>
+        
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>JavaScript</span>
+            <span>90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-level" style="width: 90%;"></div>
+          </div>
+        </div>
+        
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>React</span>
+            <span>85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-level" style="width: 85%;"></div>
+          </div>
+        </div>
+        
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Node.js</span>
+            <span>80%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-level" style="width: 80%;"></div>
+          </div>
+        </div>
+        
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Python</span>
+            <span>75%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-level" style="width: 75%;"></div>
+          </div>
+        </div>
+        
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>SQL</span>
+            <span>85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-level" style="width: 85%;"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="languages">
+        <h3 class="section-title">Languages</h3>
+        <div class="language-item">
+          <span class="language-name">English</span>
+          <span class="language-level">Native</span>
+        </div>
+        <div class="language-item">
+          <span class="language-name">Spanish</span>
+          <span class="language-level">Professional</span>
+        </div>
+        <div class="language-item">
+          <span class="language-name">German</span>
+          <span class="language-level">Basic</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Column -->
+    <div class="right-column">
+      <section class="about">
+        <h2 class="section-title right">About Me</h2>
+        <p>
+          Results-driven Senior Developer with 8+ years of experience in building scalable web applications. 
+          Specialized in JavaScript, React, and Node.js with a strong focus on clean code and best practices. 
+          Passionate about solving complex problems and mentoring junior developers.
+        </p>
+        <p>
+          I thrive in agile environments and enjoy collaborating with cross-functional teams to deliver 
+          high-quality software solutions that meet business objectives and exceed user expectations.
+        </p>
+      </section>
+      
+      <section class="experience">
+        <h2 class="section-title right">Experience</h2>
+        
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Senior Full Stack Developer</h3>
+              <span class="timeline-date">2020 - Present</span>
+            </div>
+            <span class="timeline-subtitle">TechSolutions Inc., Chicago, IL</span>
+            <div class="timeline-description">
+              <ul>
+                <li>Led a team of 5 developers in building a scalable microservices architecture</li>
+                <li>Improved application performance by 40% through code optimization</li>
+                <li>Mentored junior developers and conducted code reviews</li>
+                <li>Implemented CI/CD pipelines reducing deployment time by 60%</li>
+                <li>Collaborated with product managers to define technical requirements</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Full Stack Developer</h3>
+              <span class="timeline-date">2017 - 2020</span>
+            </div>
+            <span class="timeline-subtitle">WebCraft Studios, Chicago, IL</span>
+            <div class="timeline-description">
+              <ul>
+                <li>Developed and maintained multiple client websites using React and Node.js</li>
+                <li>Reduced page load time by 30% through performance optimization</li>
+                <li>Integrated third-party APIs and payment gateways</li>
+                <li>Collaborated with UI/UX designers to implement responsive web designs</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Junior Developer</h3>
+              <span class="timeline-date">2015 - 2017</span>
+            </div>
+            <span class="timeline-subtitle">Digital Creations, Milwaukee, WI</span>
+            <div class="timeline-description">
+              <ul>
+                <li>Assisted in developing and maintaining web applications</li>
+                <li>Fixed bugs and implemented new features based on client requirements</li>
+                <li>Participated in code reviews and team meetings</li>
+                <li>Wrote unit tests to ensure code quality</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="education">
+        <h2 class="section-title right">Education</h2>
+        
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Master of Computer Science</h3>
+              <span class="timeline-date">2013 - 2015</span>
+            </div>
+            <span class="timeline-subtitle">University of Illinois at Chicago</span>
+            <div class="timeline-description">
+              Specialization in Software Engineering
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <h3 class="timeline-title">Bachelor of Science in Computer Science</h3>
+              <span class="timeline-date">2009 - 2013</span>
+            </div>
+            <span class="timeline-subtitle">University of Wisconsin-Madison</span>
+            <div class="timeline-description">
+              Minor in Mathematics
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="projects no-print">
+        <h2 class="section-title right">Projects</h2>
+        
+        <div class="project-item">
+          <h3 class="project-title">E-commerce Platform</h3>
+          <p class="project-description">
+            Led the development of a full-stack e-commerce platform using MERN stack (MongoDB, Express.js, React, Node.js). 
+            The platform serves over 10,000 monthly active users with 99.9% uptime.
+          </p>
+        </div>
+        
+        <div class="project-item">
+          <h3 class="project-title">Task Management App</h3>
+          <p class="project-description">
+            Created a real-time task management application with React and Firebase. The app includes features like 
+            drag-and-drop interface, team collaboration, and progress tracking.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+  
+  <!-- Print Button -->
+  <div class="no-print" style="text-align: center; padding: 20px 0; background: #f9f9f9; border-top: 1px solid #eee; max-width: 1200px; margin: 0 auto;">
+    <button onclick="window.print()" style="padding: 10px 25px; background: var(--accent-color); color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: all 0.3s ease;">
+      <i class="fas fa-print"></i> Print Resume
+    </button>
+  </div>
+  
+  <script>
+    // Add any interactive functionality here
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+      
+      // Add animation to skill bars on scroll
+      const skillBars = document.querySelectorAll('.skill-level');
+      
+      const animateSkillBars = () => {
+        skillBars.forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0';
+          setTimeout(() => {
+            bar.style.transition = 'width 1.5s ease-in-out';
+            bar.style.width = width;
+          }, 100);
+        });
+      };
+      
+      // Animate skill bars when they come into view
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateSkillBars();
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      skillBars.forEach(bar => {
+        observer.observe(bar);
+      });
+    });
+  </script>
+</body>
+</html>

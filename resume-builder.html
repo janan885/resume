@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Create Professional Resumes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Card Styling */
+        .card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            font-weight: 600;
+            padding: 15px 20px;
+        }
+
+        /* Form Styling */
+        .form-control, .form-select {
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        /* Button Styling */
+        .btn {
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            margin-top: 15px;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+        }
+
+        /* Resume Preview Styling */
+        .resume-preview {
+            background-color: #fff;
+            padding: 30px;
+            min-height: 100%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        #resumePreview h2 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            color: #6c757d;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        .contact-info span {
+            margin: 0 10px;
+        }
+
+        .contact-info span:first-child {
+            margin-left: 0;
+        }
+
+        .contact-info span:last-child {
+            margin-right: 0;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* Dynamic Elements */
+        .dynamic-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            position: relative;
+            border-left: 4px solid #007bff;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.1em;
+            padding: 5px;
+        }
+
+        .remove-btn:hover {
+            color: #bd2130;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin: 2px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .contact-info {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .contact-info span {
+                margin: 2px 0;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-file-alt me-2"></i>ResumeCraft
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="resume-builder.html">Resume Builder</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Templates</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Resume Builder</h1>
+        
+        <div class="row">
+            <!-- Input Form -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4>Personal Information</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="resumeForm">
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" rows="2"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="summary" class="form-label">Professional Summary</label>
+                                <textarea class="form-control" id="summary" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <button type="button" class="btn btn-primary" id="addEducation">
+                                    <i class="fas fa-plus"></i> Add Education
+                                </button>
+                                <div id="educationSection"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <button type="button" class="btn btn-primary" id="addExperience">
+                                    <i class="fas fa-plus"></i> Add Work Experience
+                                </button>
+                                <div id="experienceSection"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <button type="button" class="btn btn-primary" id="addSkill">
+                                    <i class="fas fa-plus"></i> Add Skill
+                                </button>
+                                <div id="skillsSection"></div>
+                            </div>
+                            
+                            <button type="button" class="btn btn-success" id="generateResume">
+                                <i class="fas fa-file-download"></i> Generate Resume
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resume Preview -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                        <h4>Resume Preview</h4>
+                        <button class="btn btn-sm btn-light" id="downloadPdf">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="resumePreview" class="resume-preview">
+                            <div id="resumeContent">
+                                <h2 id="previewName" class="text-center mb-4">Your Name</h2>
+                                <div class="contact-info text-center mb-4">
+                                    <span id="previewEmail">email@example.com</span> | 
+                                    <span id="previewPhone">(123) 456-7890</span> | 
+                                    <span id="previewAddress">Your Address</span>
+                                </div>
+                                
+                                <div class="section">
+                                    <h4 class="section-title">SUMMARY</h4>
+                                    <p id="previewSummary">Your professional summary goes here.</p>
+                                </div>
+                                
+                                <div class="section">
+                                    <h4 class="section-title">EDUCATION</h4>
+                                    <div id="previewEducation">
+                                        <p>Your education details will appear here.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="section">
+                                    <h4 class="section-title">EXPERIENCE</h4>
+                                    <div id="previewExperience">
+                                        <p>Your work experience will appear here.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="section">
+                                    <h4 class="section-title">SKILLS</h4>
+                                    <div id="previewSkills" class="skills-container">
+                                        <p>Your skills will appear here.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add jsPDF library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // Wait for the DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            let educationCount = 0;
+            let experienceCount = 0;
+            let skills = [];
+            
+            // DOM Elements
+            const resumeForm = document.getElementById('resumeForm');
+            const educationSection = document.getElementById('educationSection');
+            const experienceSection = document.getElementById('experienceSection');
+            const skillsSection = document.getElementById('skillsSection');
+            const addEducationBtn = document.getElementById('addEducation');
+            const addExperienceBtn = document.getElementById('addExperience');
+            const addSkillBtn = document.getElementById('addSkill');
+            const generateResumeBtn = document.getElementById('generateResume');
+            const downloadPdfBtn = document.getElementById('downloadPdf');
+            
+            // Preview elements
+            const previewName = document.getElementById('previewName');
+            const previewEmail = document.getElementById('previewEmail');
+            const previewPhone = document.getElementById('previewPhone');
+            const previewAddress = document.getElementById('previewAddress');
+            const previewSummary = document.getElementById('previewSummary');
+            const previewEducation = document.getElementById('previewEducation');
+            const previewExperience = document.getElementById('previewExperience');
+            const previewSkills = document.getElementById('previewSkills');
+            
+            // Form input elements
+            const fullNameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const addressInput = document.getElementById('address');
+            const summaryInput = document.getElementById('summary');
+            
+            // Event Listeners for real-time updates
+            fullNameInput.addEventListener('input', updatePreview);
+            emailInput.addEventListener('input', updatePreview);
+            phoneInput.addEventListener('input', updatePreview);
+            addressInput.addEventListener('input', updatePreview);
+            summaryInput.addEventListener('input', updatePreview);
+            
+            // Add Education Section
+            addEducationBtn.addEventListener('click', function() {
+                const educationId = `education-${educationCount++}`;
+                const educationHTML = `
+                    <div class="dynamic-item" id="${educationId}">
+                        <button type="button" class="remove-btn" data-id="${educationId}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Degree/Program</label>
+                                    <input type="text" class="form-control education-degree" placeholder="e.g., Bachelor of Science">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Institution</label>
+                                    <input type="text" class="form-control education-institution" placeholder="e.g., University Name">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="month" class="form-control education-start">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">End Date (or expected)</label>
+                                    <input type="month" class="form-control education-end">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control education-description" rows="2" placeholder="Key achievements or coursework (optional)"></textarea>
+                        </div>
+                    </div>`;
+                
+                educationSection.insertAdjacentHTML('beforeend', educationHTML);
+                updatePreview();
+                
+                // Add event listener for the remove button
+                document.querySelector(`#${educationId} .remove-btn`).addEventListener('click', function() {
+                    document.getElementById(educationId).remove();
+                    updatePreview();
+                });
+                
+                // Add input event listeners for real-time updates
+                const inputs = document.querySelectorAll(`#${educationId} input, #${educationId} textarea`);
+                inputs.forEach(input => {
+                    input.addEventListener('input', updatePreview);
+                });
+            });
+            
+            // Add Experience Section
+            addExperienceBtn.addEventListener('click', function() {
+                const experienceId = `experience-${experienceCount++}`;
+                const experienceHTML = `
+                    <div class="dynamic-item" id="${experienceId}">
+                        <button type="button" class="remove-btn" data-id="${experienceId}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Job Title</label>
+                                    <input type="text" class="form-control experience-title" placeholder="e.g., Software Developer">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Company</label>
+                                    <input type="text" class="form-control experience-company" placeholder="Company Name">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Start Date</label>
+                                    <input type="month" class="form-control experience-start">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">End Date (or present)</label>
+                                    <input type="month" class="form-control experience-end" placeholder="Present">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control experience-description" rows="3" placeholder="Your responsibilities and achievements"></textarea>
+                        </div>
+                    </div>`;
+                
+                experienceSection.insertAdjacentHTML('beforeend', experienceHTML);
+                updatePreview();
+                
+                // Add event listener for the remove button
+                document.querySelector(`#${experienceId} .remove-btn`).addEventListener('click', function() {
+                    document.getElementById(experienceId).remove();
+                    updatePreview();
+                });
+                
+                // Add input event listeners for real-time updates
+                const inputs = document.querySelectorAll(`#${experienceId} input, #${experienceId} textarea`);
+                inputs.forEach(input => {
+                    input.addEventListener('input', updatePreview);
+                });
+            });
+            
+            // Add Skill
+            addSkillBtn.addEventListener('click', function() {
+                const skillId = `skill-${Date.now()}`;
+                const skillHTML = `
+                    <div class="dynamic-item" id="${skillId}">
+                        <button type="button" class="remove-btn" data-id="${skillId}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="row">
+                            <div class="col-9">
+                                <div class="mb-3">
+                                    <label class="form-label">Skill Name</label>
+                                    <input type="text" class="form-control skill-name" placeholder="e.g., JavaScript, Project Management">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="mb-3">
+                                    <label class="form-label">Level</label>
+                                    <select class="form-select skill-level">
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                        <option value="Expert">Expert</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                skillsSection.insertAdjacentHTML('beforeend', skillHTML);
+                updatePreview();
+                
+                // Add event listener for the remove button
+                document.querySelector(`#${skillId} .remove-btn`).addEventListener('click', function() {
+                    document.getElementById(skillId).remove();
+                    updatePreview();
+                });
+                
+                // Add input event listeners for real-time updates
+                document.querySelector(`#${skillId} .skill-name`).addEventListener('input', updatePreview);
+                document.querySelector(`#${skillId} .skill-level`).addEventListener('change', updatePreview);
+            });
+            
+            // Update Preview Function
+            function updatePreview() {
+                // Update personal information
+                previewName.textContent = fullNameInput.value || 'Your Name';
+                previewEmail.textContent = emailInput.value || 'email@example.com';
+                previewPhone.textContent = phoneInput.value || '(123) 456-7890';
+                previewAddress.textContent = addressInput.value || 'Your Address';
+                previewSummary.textContent = summaryInput.value || 'Your professional summary goes here.';
+                
+                // Update Education
+                const educationItems = document.querySelectorAll('.education-item');
+                if (educationItems.length > 0) {
+                    let educationHTML = '';
+                    educationItems.forEach(edu => {
+                        const degree = edu.querySelector('.education-degree').value || 'Degree';
+                        const school = edu.querySelector('.education-institution').value || 'Institution';
+                        const start = edu.querySelector('.education-start').value || 'Start';
+                        const end = edu.querySelector('.education-end').value || 'End';
+                        const desc = edu.querySelector('.education-description').value || '';
+                        
+                        educationHTML += `
+                            <div class="mb-3">
+                                <h5>${degree}</h5>
+                                <p class="mb-1">${school} | ${start} - ${end}</p>
+                                ${desc ? `<p class="mb-0">${desc}</p>` : ''}
+                            </div>`;
+                    });
+                    previewEducation.innerHTML = educationHTML;
+                } else {
+                    previewEducation.innerHTML = '<p>Your education details will appear here.</p>';
+                }
+                
+                // Update Experience
+                const experienceItems = document.querySelectorAll('.experience-item');
+                if (experienceItems.length > 0) {
+                    let experienceHTML = '';
+                    experienceItems.forEach(exp => {
+                        const title = exp.querySelector('.experience-title').value || 'Job Title';
+                        const company = exp.querySelector('.experience-company').value || 'Company';
+                        const start = exp.querySelector('.experience-start').value || 'Start';
+                        const end = exp.querySelector('.experience-end').value || 'Present';
+                        const desc = exp.querySelector('.experience-description').value || '';
+                        
+                        experienceHTML += `
+                            <div class="mb-3">
+                                <h5>${title} at ${company}</h5>
+                                <p class="text-muted mb-2">${start} - ${end}</p>
+                                ${desc ? `<p>${desc}</p>` : ''}
+                            </div>`;
+                    });
+                    previewExperience.innerHTML = experienceHTML;
+                } else {
+                    previewExperience.innerHTML = '<p>Your work experience will appear here.</p>';
+                }
+                
+                // Update Skills
+                const skillItems = document.querySelectorAll('.skill-item');
+                if (skillItems.length > 0) {
+                    let skillsHTML = '<div class="d-flex flex-wrap gap-2">';
+                    skillItems.forEach(skill => {
+                        const name = skill.querySelector('.skill-name').value || 'Skill';
+                        const level = skill.querySelector('.skill-level').value || 'Beginner';
+                        skillsHTML += `<span class="badge bg-primary">${name} (${level})</span>`;
+                    });
+                    skillsHTML += '</div>';
+                    previewSkills.innerHTML = skillsHTML;
+                } else {
+                    previewSkills.innerHTML = '<p>Your skills will appear here.</p>';
+                }
+            }
+            
+            // Generate PDF
+            downloadPdfBtn.addEventListener('click', async function() {
+                try {
+                    // Update preview one last time
+                    updatePreview();
+                    
+                    // Use html2canvas to capture the resume content
+                    const element = document.getElementById('resumeContent');
+                    const canvas = await html2canvas(element, {
+                        scale: 2,
+                        logging: false,
+                        useCORS: true,
+                        allowTaint: true
+                    });
+                    
+                    // Create PDF
+                    const imgData = canvas.toDataURL('image/png');
+                    const pdf = new jspdf.jsPDF({
+                        orientation: 'portrait',
+                        unit: 'mm',
+                        format: 'a4'
+                    });
+                    
+                    // Calculate image dimensions to fit A4
+                    const imgProps = pdf.getImageProperties(imgData);
+                    const pdfWidth = pdf.internal.pageSize.getWidth() - 20; // 10mm margin on each side
+                    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+                    
+                    // Add image to PDF
+                    pdf.addImage(imgData, 'PNG', 10, 10, pdfWidth, pdfHeight);
+                    
+                    // Download the PDF
+                    const fileName = `Resume_${fullNameInput.value || 'MyResume'}.pdf`;
+                    pdf.save(fileName);
+                    
+                } catch (error) {
+                    console.error('Error generating PDF:', error);
+                    alert('Error generating PDF. Please try again.');
+                }
+            });
+            
+            // Initialize with one of each section
+            addEducationBtn.click();
+            addExperienceBtn.click();
+            addSkillBtn.click();
+        });
+    </script>
+</body>
+</html>

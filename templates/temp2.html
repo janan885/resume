@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Interactive Resume</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --light-gray: #f4f4f4;
+            --text-color: #333;
+            --bg-color: #fff;
+            --border-color: #e0e0e0;
+        }
+
+        html.dark-mode {
+            --primary-color: #ecf0f1;
+            --secondary-color: #3498db;
+            --light-gray: #2c3e50;
+            --text-color: #ecf0f1;
+            --bg-color: #34495e;
+            --border-color: #4a627b;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-color);
+            box-shadow: 0 6px 24px rgba(44, 54, 80, 0.10), 0 0 0 1.5px #dcdcdc; /* Soft border and shadow */
+            border: 1.5px solid #dcdcdc;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media print {
+            .container {
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+                border: 1.5px solid #dcdcdc !important;
+                border-radius: 14px !important;
+                margin: 0 auto !important;
+                max-width: 98% !important;
+                background: var(--bg-color) !important;
+                page-break-inside: avoid !important;
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c304d 0%, #4b6cb7 100%);
+            color: #fff;
+            padding: 30px 40px 70px 40px;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--secondary-color);
+            object-fit: cover;
+            margin-bottom: 15px;
+            transition: transform 0.4s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3em;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .header h2 {
+            margin: 10px 0 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5em;
+            font-weight: 400;
+            color: var(--secondary-color);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+            font-size: 0.9em;
+        }
+
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--secondary-color);
+        }
+
+        .contact-info i {
+            margin-right: 8px;
+        }
+
+        .main-content {
+            padding: 0 40px 40px 40px;
+        }
+
+        .summary-wrapper {
+            background-color: var(--light-gray);
+            padding: 40px 40px 60px 40px;
+            margin: 0 -40px;
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+        }
+
+        html.dark-mode .summary-wrapper {
+            background-color: var(--light-gray);
+        }
+
+        .resume-body {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px; /* Reduced gap */
+            margin-top: 20px; /* Reduced margin */
+        }
+
+        .footer {
+            position: relative;
+            height: 150px;
+            background: linear-gradient(135deg, #2c304d 0%, #4b6cb7 100%);
+            clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .footer-initials {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4em;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3em; /* Compact font size */
+            font-weight: 600;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px; /* Reduced padding */
+            margin-bottom: 15px; /* Reduced margin */
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            color: var(--secondary-color);
+        }
+
+        .skills .skill {
+            margin-bottom: 10px; /* Reduced margin */
+        }
+
+        .skills .skill p {
+            margin: 0 0 5px;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            background-color: var(--border-color);
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            background-color: var(--secondary-color);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.8s ease-in-out;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 15px; /* Reduced margin */
+            padding: 10px; /* Reduced padding */
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid var(--secondary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 4px;
+        }
+
+        .add-item-btn, .remove-item-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 5px 10px;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+
+        .add-item-btn:hover {
+            background: #2980b9;
+        }
+
+        .remove-item-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 1.2em;
+            line-height: 1;
+            padding: 0;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .timeline-item:hover .remove-item-btn,
+        .skill:hover .remove-item-btn {
+            opacity: 1;
+        }
+
+        .timeline-item:hover {
+            background-color: var(--light-gray);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 15px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            border: 2px solid var(--bg-color);
+            z-index: 1;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .item-subtitle {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .item-date {
+            font-size: 0.9em;
+            font-style: italic;
+            color: #777;
+        }
+
+        html.dark-mode .item-date {
+            color: #bdc3c7;
+        }
+
+        .item-content ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .control-btn {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background-color: var(--secondary-color);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .profile-pic-label {
+            cursor: pointer;
+            display: inline-block;
+            position: relative;
+        }
+
+        .skill {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .skill p {
+            flex-grow: 1;
+            margin-right: 15px;
+        }
+        .skill-bar {
+            flex-grow: 2;
+            cursor: ew-resize; /* East-West resize cursor */
+        }
+        .skill-percentage {
+            min-width: 40px;
+            text-align: right;
+            font-weight: 500;
+            color: var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .resume-body {
+                grid-template-columns: 1fr;
+            }
+
+            .controls { 
+                top: 10px; right: 10px; 
+            }
+        }
+
+        @media print {
+            /* Force printing of background colors and images */
+            body, .container, .header, .skill-level, .footer, .timeline-dot {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Hide interactive controls that shouldn't be on the PDF */
+            .controls, .add-item-btn, .remove-item-btn, .profile-pic-label:hover::after, #image-upload {
+                display: none !important;
+            }
+
+            /* Remove shadows and borders that are unnecessary for print */
+            .container {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+            }
+
+            /* Ensure the layout remains consistent */
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background-color: var(--bg-color) !important;
+            }
+
+            .resume-body {
+                display: grid !important;
+                grid-template-columns: 2fr 1fr !important;
+                gap: 30px !important;
+            }
+
+            /* Ensure all text colors are preserved */
+            * {
+                color: var(--text-color) !important;
+            }
+
+            .header {
+                background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+            }
+
+            .skill-level {
+                background: var(--primary-color) !important;
+            }
+
+            /* Ensure links don't get underlined by default print styles */
+            a, a:visited {
+                text-decoration: none !important;
+            }
+
+            .container {
+                margin: 0;
+                max-width: 100%;
+                border-radius: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button id="theme-toggle" class="control-btn" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+        <button id="download-pdf" class="control-btn" title="Download PDF"><i class="fas fa-download"></i></button>
+    </div>
+
+    <div class="container">
+        <header class="header" data-aos="fade-down">
+            <label for="image-upload" class="profile-pic-label" title="Click to change picture">
+                <img src="https://i.pravatar.cc/150?img=3" alt="Profile Picture" class="profile-pic" id="profile-img">
+            </label>
+            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+            <h1 class="header-title" contenteditable="true">[Your Name]</h1>
+            <h2 class="header-subtitle" contenteditable="true">[Your Professional Title]</h2>
+            <div class="contact-info">
+                <span><i class="fas fa-envelope"></i> <span contenteditable="true">[your-email@example.com]</span></span>
+                <span><i class="fas fa-phone"></i> <span contenteditable="true">[your-phone-number]</span></span>
+                <span><i class="fab fa-linkedin"></i> <span contenteditable="true">linkedin.com/in/yourprofile</span></span>
+                <span><i class="fas fa-globe"></i> <span contenteditable="true">your-website.com</span></span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="summary-wrapper">
+                <section class="summary" data-aos="fade-up">
+                    <h3 class="section-title"><i class="fas fa-user-alt"></i> Profile Summary</h3>
+                    <p contenteditable="true">[A brief, engaging summary of your professional background, skills, and career goals. Highlight your key achievements and what you bring to the table. Keep it concise and impactful.]</p>
+                </section>
+            </div>
+
+            <div class="resume-body">
+                <div class="main-column">
+                    <section class="experience timeline" data-aos="fade-up">
+                        <h3 class="section-title"><i class="fas fa-briefcase"></i> Work Experience</h3>
+                        <div class="timeline-items">
+                            <div class="timeline-item" data-aos="fade-up">
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                                <div class="timeline-dot"></div>
+                                <h4 class="item-title" contenteditable="true">[Your Job Title]</h4>
+                                <p class="item-meta" contenteditable="true">[Company Name] | [Start Date] - [End Date]</p>
+                                <ul class="job-description">
+                                    <li contenteditable="true">Describe your key responsibilities and achievements in this role. Use action verbs.</li>
+                                    <li contenteditable="true">Quantify your accomplishments whenever possible (e.g., "Increased sales by 20%").</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                                <div class="timeline-dot"></div>
+                                <h4 class="item-title" contenteditable="true">[Previous Job Title]</h4>
+                                <p class="item-meta" contenteditable="true">[Previous Company] | [Start Date] - [End Date]</p>
+                                <ul class="job-description">
+                                    <li contenteditable="true">Describe your key responsibilities and achievements in this role.</li>
+                                    <li contenteditable="true">Focus on accomplishments that are relevant to the job you are applying for.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" data-section="experience">+ Add Experience</button>
+                    </section>
+
+                    <section class="education timeline" data-aos="fade-up">
+                        <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <div class="timeline-items">
+                            <div class="timeline-item" data-aos="fade-up">
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                                <div class="timeline-dot"></div>
+                                <h4 class="item-title" contenteditable="true">[Your Degree or Certificate]</h4>
+                                <p class="item-meta" contenteditable="true">[University/Institution] | [Year of Graduation]</p>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" data-section="education">+ Add Education</button>
+                    </section>
+                </div>
+                <div class="side-column">
+                    <section class="skills" data-aos="fade-up">
+                        <h3 class="section-title"><i class="fas fa-cogs"></i> Skills</h3>
+                        <div class="skills-list">
+                            <div class="skill">
+                                <p contenteditable="true">HTML5 & CSS3</p>
+                                <div class="skill-bar" title="Drag to change level"><div class="skill-level" style="width: 95%;"></div></div>
+                                <span class="skill-percentage">95%</span>
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                            </div>
+                            <div class="skill">
+                                <p contenteditable="true">JavaScript & ES6+</p>
+                                <div class="skill-bar" title="Drag to change level"><div class="skill-level" style="width: 85%;"></div></div>
+                                <span class="skill-percentage">85%</span>
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                            </div>
+                            <div class="skill">
+                                <p contenteditable="true">React & Node.js</p>
+                                <div class="skill-bar" title="Drag to change level"><div class="skill-level" style="width: 80%;"></div></div>
+                                <span class="skill-percentage">80%</span>
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                            </div>
+                            <div class="skill">
+                                <p contenteditable="true">Skill Name</p>
+                                <div class="skill-bar" title="Drag to change level"><div class="skill-level" style="width: 90%;"></div></div>
+                                <span class="skill-percentage">90%</span>
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" data-section="skills">+ Add Skill</button>
+                    </section>
+
+                    <section class="languages" data-aos="fade-up">
+                        <h3 class="section-title"><i class="fas fa-language"></i> Languages</h3>
+                        <div class="skills-list">
+                            <div class="skill">
+                                <p contenteditable="true">Language</p>
+                                <div class="skill-bar" title="Drag to change level"><div class="skill-level" style="width: 100%;"></div></div>
+                                <span class="skill-percentage">100%</span>
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                            </div>
+                            <div class="skill">
+                                <p contenteditable="true">Spanish</p>
+                                <div class="skill-bar" title="Drag to change level"><div class="skill-level" style="width: 75%;"></div></div>
+                                <span class="skill-percentage">75%</span>
+                                <button class="remove-item-btn" title="Remove Item">&times;</button>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" data-section="languages">+ Add Language</button>
+                    </section>
+                </div>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-initials">BILAL AHMAD</div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animate on Scroll
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50,
+        });
+
+                // --- Image Upload Logic ---
+        const imageUpload = document.getElementById('image-upload');
+        const profileImg = document.getElementById('profile-img');
+
+        imageUpload.addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    profileImg.src = event.target.result;
+                }
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        // --- Draggable Skill Bars ---
+        document.addEventListener('mousedown', function(e) {
+            const skillBar = e.target.closest('.skill-bar');
+            if (!skillBar) return;
+
+            const skillLevel = skillBar.querySelector('.skill-level');
+            const percentageDisplay = skillBar.nextElementSibling; // The span is the next sibling
+            e.preventDefault(); // Prevent text selection during drag
+
+            const barRect = skillBar.getBoundingClientRect();
+
+            const onMouseMove = (moveEvent) => {
+                let newWidth = moveEvent.clientX - barRect.left;
+                let percentWidth = (newWidth / barRect.width) * 100;
+                percentWidth = Math.max(0, Math.min(100, percentWidth)); // Clamp between 0-100
+                skillLevel.style.width = percentWidth + '%';
+                if (percentageDisplay && percentageDisplay.classList.contains('skill-percentage')) {
+                    percentageDisplay.textContent = Math.round(percentWidth) + '%';
+                }
+            };
+
+            const onMouseUp = () => {
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            };
+
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        });
+
+        // --- Interactive Editable Sections ---
+
+        document.addEventListener('click', function(e) {
+            // Add Item Logic
+            if (e.target.classList.contains('add-item-btn')) {
+                const section = e.target.dataset.section;
+                const container = e.target.previousElementSibling; // The container is right before the button
+                let template;
+
+                if (container) {
+                    if (section === 'experience' || section === 'education') {
+                        template = container.querySelector('.timeline-item');
+                    } else if (section === 'skills' || section === 'languages') {
+                        template = container.querySelector('.skill');
+                    }
+                }
+
+                if (template) {
+                    const newItem = template.cloneNode(true);
+                    
+                    // Reset content specifically for each section to avoid breaking HTML structure
+                    if (section === 'experience') {
+                        newItem.querySelector('.item-title').textContent = '[New Job Title]';
+                        newItem.querySelector('.item-meta').textContent = '[Company Name] | [Date]';
+                        const lis = newItem.querySelectorAll('.job-description li');
+                        if (lis.length > 0) {
+                            lis[0].textContent = '[New responsibility or achievement.]';
+                            // Remove extra bullet points from the template
+                            for (let i = 1; i < lis.length; i++) {
+                                lis[i].remove();
+                            }
+                        } else {
+                            // If the template somehow had no li, create one
+                            const ul = newItem.querySelector('.job-description');
+                            if(ul) {
+                                ul.innerHTML = '<li contenteditable="true">[New responsibility or achievement.]</li>';
+                            }
+                        }
+                    } else if (section === 'education') {
+                        newItem.querySelector('.item-title').textContent = '[New Degree or Certificate]';
+                        newItem.querySelector('.item-meta').textContent = '[Institution] | [Year]';
+                    } else if (section === 'skills' || section === 'languages') {
+                        let placeholder = section === 'skills' ? '[New Skill]' : '[New Language]';
+                        newItem.querySelector('p').textContent = placeholder;
+                        newItem.querySelector('.skill-level').style.width = '50%';
+                        newItem.querySelector('.skill-percentage').textContent = '50%';
+                    }
+                    
+                    // Reset AOS attributes to make it animate again
+                    newItem.dataset.aos = 'fade-up';
+                    newItem.removeAttribute('data-aos-delay');
+                    
+                    container.appendChild(newItem);
+                    
+                    // A slight delay to ensure the element is in the DOM before AOS triggers
+                    setTimeout(() => {
+                        AOS.refreshHard();
+                    }, 100);
+                }
+            }
+
+            // Remove Item Logic
+            if (e.target.classList.contains('remove-item-btn')) {
+                const item = e.target.closest('.timeline-item, .skill');
+                if (item) {
+                    const parent = item.parentElement;
+                    // Prevent removing the last item, which is used for cloning
+                    if (parent.children.length <= 1) {
+                        alert("This is the last item. Please edit it instead of removing it.");
+                    } else {
+                        item.remove();
+                    }
+                }
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const toggleIcon = themeToggle.querySelector('i');
+        const docElement = document.documentElement;
+
+        function setIcon(isDarkMode) {
+            toggleIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        function switchTheme() {
+            const isDarkMode = docElement.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            setIcon(isDarkMode);
+        }
+
+        themeToggle.addEventListener('click', switchTheme);
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            docElement.classList.add('dark-mode');
+        }
+        setIcon(savedTheme === 'dark');
+
+        // PDF Download
+        document.getElementById('download-pdf').addEventListener('click', () => {
+            window.print();
+        });
+
+    </script>
+</body>
+</html>

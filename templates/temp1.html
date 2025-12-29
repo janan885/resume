@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+            /* Add/Remove Button Styles */
+            .section-controls {
+                display: flex;
+                gap: 0.5rem;
+                margin-left: auto;
+            }
+
+            .control-btn {
+                background: var(--secondary-color);
+                color: var(--white);
+                border: none;
+                border-radius: 50%;
+                width: 26px;
+                height: 26px;
+                font-size: 1.1rem;
+                font-weight: bold;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+                opacity: 0;
+                visibility: hidden;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                transform: scale(0.8);
+            }
+
+            .section:hover .control-btn, .experience-item:hover .item-controls, .award-item:hover .item-controls, .skill-item:hover .item-controls, .education-item:hover .item-controls {
+                opacity: 1;
+                visibility: visible;
+                transform: scale(1);
+            }
+
+            .control-btn:hover {
+                background: #3a5a9a;
+                transform: scale(1.15);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            }
+
+            .item-controls {
+                position: absolute;
+                top: 0.2rem;
+                right: 0.2rem;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                transform: scale(0.8);
+            }
+
+            .remove-btn {
+                background: #e74c3c;
+                color: white;
+                border: none;
+                border-radius: 50%;
+                width: 22px;
+                height: 22px;
+                font-size: 1rem;
+                line-height: 22px;
+                cursor: pointer;
+            }
+
+            [contenteditable]:hover {
+                outline: 1px dashed var(--secondary-color);
+                background: rgba(75, 108, 183, 0.05);
+            }
+
+            .profile-img-container {
+                position: relative;
+                cursor: pointer;
+            }
+
+            .profile-img-container .edit-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+
+            .profile-img-container:hover .edit-overlay {
+                opacity: 1;
+            }
+
+            #profile-img-input {
+                display: none;
+            }
+
+        :root {
+            --primary-color: #2c304d;
+            --secondary-color: #4b6cb7;
+            --light-grey: #f5f5f5;
+            --text-color: #333;
+            --light-text: #666;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-grey);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .resume-container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--primary-color);
+            color: var(--white);
+            width: 35%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-img-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary-color);
+            overflow: hidden; /* This is key to creating the circular mask */
+            margin-bottom: 1.5rem;
+            position: relative; /* For the edit overlay */
+            cursor: pointer;
+            background: #e0e0e0; /* Fallback background */
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the area without stretching */
+        }
+
+        .sidebar .section {
+            width: 100%;
+            margin-bottom: 1.2rem;
+        }
+
+        .sidebar .section-title {
+            color: var(--white);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar .section-title i {
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-list, .skills-list, .education-list {
+            list-style: none;
+        }
+
+        .contact-item, .skill-item, .education-item {
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .contact-item i {
+            width: 20px;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+
+        .contact-item a {
+            color: var(--white);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.4rem;
+        }
+
+        .skill-percentage {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            cursor: ew-resize;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 3px;
+        }
+
+        .education-item .degree {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-item .institution {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-item .duration {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Main Content */
+        .main-content {
+            width: 65%;
+            padding: 2rem 2.5rem;
+        }
+
+        .header-main {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .download-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .download-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .download-btn:hover {
+            background: #3a5a9a;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .name {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.1;
+        }
+
+        .title {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .main-content .section {
+            margin-bottom: 1.5rem;
+        }
+
+        .main-content .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-content .section-title i {
+            margin-right: 1rem;
+            color: var(--primary-color);
+        }
+
+        .about-text {
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .experience-list, .awards-list {
+            list-style: none;
+        }
+
+        .experience-item, .award-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .item-meta {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .item-subtitle {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .job-description {
+            list-style: none;
+            padding-left: 1.25rem;
+        }
+
+        .job-description li {
+            position: relative;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+
+        .job-description li::before {
+            content: '›';
+            position: absolute;
+            left: -1.25rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .award-description {
+            color: var(--light-text);
+            line-height: 1.7;
+        }
+
+        /* Responsive & Print Styles */
+        @media (max-width: 992px) {
+            .resume-container {
+                flex-direction: column;
+                margin: 1rem;
+            }
+            .sidebar, .main-content {
+                width: 100%;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: var(--white);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                margin: 0;
+            }
+
+            .download-controls {
+                display: none !important;
+            }
+
+            .resume-container {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                transform-origin: top left;
+                /* Scale the 1100px layout to fit A4 width (210mm) */
+                transform: scale(0.75);
+                width: 1100px; /* Maintain original width for scaling base */
+                height: 1467px; /* Maintain aspect ratio (1100 * 297/210) */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="download-controls">
+        <button id="download-pdf" class="download-btn"><i class="fas fa-file-pdf"></i> Download PDF</button>
+        <button id="download-img" class="download-btn"><i class="fas fa-file-image"></i> Download Image</button>
+    </div>
+    <div class="resume-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-img-container" onclick="document.getElementById('profile-img-input').click()">
+                <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-img" id="profile-img-display">
+                <div class="edit-overlay"><i class="fas fa-camera"></i></div>
+            </div>
+            <input type="file" id="profile-img-input" accept="image/*">
+            
+
+            <section class="section">
+                                <h2 class="section-title"><i class="fas fa-user-circle"></i>Contact</h2>
+                <ul class="contact-list">
+                    <li class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                                                <span contenteditable="true">(123) 456-7890</span>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                                                <a href="mailto:john.doe@example.com" contenteditable="true">john.doe@example.com</a>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                                                <span contenteditable="true">San Francisco, CA</span>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fas fa-globe"></i>
+                                                <a href="https://johndoe.dev" target="_blank" contenteditable="true">johndoe.dev</a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="section">
+                                <h2 class="section-title"><i class="fas fa-cogs"></i>Skills
+                    <div class="section-controls">
+                        <button class="control-btn add-btn" data-section="skills-list">+</button>
+                    </div>
+                </h2>
+                <ul class="skills-list">
+                    <li>
+                        <div class="skill-header">
+                            <span contenteditable="true">HTML & CSS</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                    </li>
+                    <li>
+                        <div class="skill-header">
+                            <span contenteditable="true">JavaScript & Frameworks</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                    </li>
+                    <li>
+                        <div class="skill-header">
+                            <span contenteditable="true">Python & Django</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 75%;"></div></div>
+                    </li>
+                    <li>
+                        <div class="skill-header">
+                            <span contenteditable="true">UI/UX Design</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="section">
+                                <h2 class="section-title"><i class="fas fa-graduation-cap"></i>Education
+                    <div class="section-controls">
+                        <button class="control-btn add-btn" data-section="education-list">+</button>
+                    </div>
+                </h2>
+                <ul class="education-list">
+                    <li class="education-item">
+                        <p class="degree" contenteditable="true">M.S. in Computer Science</p>
+                        <p class="institution" contenteditable="true">Stanford University</p>
+                        <p class="duration" contenteditable="true">2015 - 2017</p>
+                    </li>
+                    <li class="education-item">
+                        <p class="degree" contenteditable="true">B.S. in Software Engineering</p>
+                        <p class="institution" contenteditable="true">University of California, Berkeley</p>
+                        <p class="duration" contenteditable="true">2011 - 2015</p>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header-main">
+            <h1 class="name" contenteditable="true">BILAL AHMAD</h1>
+            <p class="title" contenteditable="true">Senior Web Developer</p>
+        </div>
+
+            <section class="section">
+                                <h2 class="section-title"><i class="fas fa-user"></i>About Me</h2>
+                                <p class="about-text" contenteditable="true">
+                    Results-driven Senior Web Developer with 8+ years of experience in designing 
+                </p>
+            </section>
+
+            <section class="section">
+                                <h2 class="section-title"><i class="fas fa-briefcase"></i>Work Experience
+                    <div class="section-controls">
+                        <button class="control-btn add-btn" data-section="experience-list">+</button>
+                    </div>
+                </h2>
+                <ul class="experience-list">
+                    <li class="experience-item">
+                        <div class="item-header">
+                            <h3 class="item-title" contenteditable="true">Senior Frontend Developer</h3>
+                            <p class="item-meta" contenteditable="true">2020 - Present</p>
+                        </div>
+                        <p class="item-subtitle" contenteditable="true">Tech Innovations Inc., San Francisco, CA</p>
+                        <ul class="job-description">
+                            <li contenteditable="true">Lead a team of 5 developers in building responsive web applications using React, Redux, and TypeScript.</li>
+                            <li contenteditable="true">Architected and implemented a component library that reduced development time by 40%.</li>
+                            <li contenteditable="true">Optimized application performance, reducing load times by 65% through code splitting and lazy loading.</li>
+                            <li contenteditable="true">Mentored junior developers and conducted code reviews to ensure code quality and best practices.</li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+            </section>
+
+            <section class="section">
+                                <h2 class="section-title"><i class="fas fa-trophy"></i>Awards
+                    <div class="section-controls">
+                        <button class="control-btn add-btn" data-section="awards-list">+</button>
+                    </div>
+                </h2>
+                <ul class="awards-list">
+                    <li class="award-item">
+                        <div class="item-header">
+                            <h3 class="item-title" contenteditable="true">Employee of the Year</h3>
+                            <p class="item-meta" contenteditable="true">2022</p>
+                        </div>
+                        <p class="award-description" contenteditable="true">
+                            Recognized for outstanding performance and contributions to the company's growth, including leading a team that delivered three major projects ahead of schedule while improving code quality by 30%.
+                        </p>
+                    </li>
+                    
+                            Received for developing an innovative solution that reduced page load times by 60% across all company websites, significantly improving user experience and SEO rankings.
+                </ul>
+            </section>
+        </main>
+    </div>
+    <script>
+        document.getElementById('download-pdf').addEventListener('click', () => {
+            const resume = document.querySelector('.resume-container');
+            const btnContainer = document.querySelector('.download-controls');
+            btnContainer.style.display = 'none'; // Hide buttons before capture
+
+            html2canvas(resume, {
+                scale: 2, // Higher scale for better quality
+                useCORS: true,
+                logging: true,
+                width: resume.scrollWidth,
+                height: resume.scrollHeight
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jspdf.jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const canvasWidth = canvas.width;
+                const canvasHeight = canvas.height;
+                const canvasAspectRatio = canvasWidth / canvasHeight;
+                const pdfAspectRatio = pdfWidth / pdfHeight;
+
+                let renderWidth, renderHeight;
+
+                if (canvasAspectRatio > pdfAspectRatio) {
+                    // Canvas is wider than PDF page, fit to width
+                    renderWidth = pdfWidth;
+                    renderHeight = renderWidth / canvasAspectRatio;
+                } else {
+                    // Canvas is taller than or same aspect as PDF page, fit to height
+                    renderHeight = pdfHeight;
+                    renderWidth = renderHeight * canvasAspectRatio;
+                }
+
+                const xOffset = (pdfWidth - renderWidth) / 2;
+                const yOffset = (pdfHeight - renderHeight) / 2;
+
+                pdf.addImage(imgData, 'PNG', xOffset, yOffset, renderWidth, renderHeight);
+                pdf.save('resume.pdf');
+                btnContainer.style.display = 'flex'; // Show buttons again
+            }).catch(err => {
+                console.error('Error generating PDF:', err);
+                btnContainer.style.display = 'flex'; // Ensure buttons are shown on error
+            });
+        });
+
+        document.getElementById('download-img').addEventListener('click', () => {
+            const resume = document.querySelector('.resume-container');
+            const btnContainer = document.querySelector('.download-controls');
+            btnContainer.style.display = 'none'; // Hide buttons before capture
+
+            html2canvas(resume, {
+                scale: 2,
+                useCORS: true,
+                logging: true,
+                width: resume.scrollWidth,
+                height: resume.scrollHeight
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'resume.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                btnContainer.style.display = 'flex'; // Show buttons again
+            }).catch(err => {
+                console.error('Error generating image:', err);
+                btnContainer.style.display = 'flex'; // Ensure buttons are shown on error
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Skill Bar Editing ---
+            function initSkillBar(skillBar) {
+                const skillProgress = skillBar.querySelector('.skill-progress');
+                const percentageSpan = skillBar.previousElementSibling.querySelector('.skill-percentage');
+
+                const updateProgress = (e) => {
+                    const rect = skillBar.getBoundingClientRect();
+                    let newWidth = ((e.clientX - rect.left) / rect.width) * 100;
+                    
+                    if (newWidth < 0) newWidth = 0;
+                    if (newWidth > 100) newWidth = 100;
+                    
+                    skillProgress.style.width = newWidth + '%';
+                    percentageSpan.textContent = Math.round(newWidth) + '%';
+                };
+
+                skillBar.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    updateProgress(e);
+
+                    const onMouseMove = (moveEvent) => updateProgress(moveEvent);
+                    const onMouseUp = () => {
+                        document.removeEventListener('mousemove', onMouseMove);
+                        document.removeEventListener('mouseup', onMouseUp);
+                    };
+
+                    document.addEventListener('mousemove', onMouseMove);
+                    document.addEventListener('mouseup', onMouseUp);
+                });
+            }
+
+            document.querySelectorAll('.skill-bar').forEach(initSkillBar);
+
+            // --- Profile Image Upload ---
+            const profileImgInput = document.getElementById('profile-img-input');
+            const profileImgDisplay = document.getElementById('profile-img-display');
+
+            profileImgInput.addEventListener('change', function(event) {
+                if (event.target.files && event.target.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        profileImgDisplay.src = e.target.result;
+                    }
+                    reader.readAsDataURL(event.target.files[0]);
+                }
+            });
+
+            // --- Generic Add/Remove Functionality ---
+            function setupSectionControls(sectionClass, itemTemplate) {
+                const sectionList = document.querySelector(`.${sectionClass}`);
+                if (!sectionList) return;
+
+                // Add initial remove buttons
+                sectionList.querySelectorAll('li').forEach(item => {
+                    addRemoveButton(item);
+                });
+
+                // Event listener for adding new items
+                const addButton = document.querySelector(`.add-btn[data-section='${sectionClass}']`);
+                addButton.addEventListener('click', function() {
+                    const newItem = document.createElement('li');
+                    newItem.innerHTML = itemTemplate;
+                    
+                    addRemoveButton(newItem);
+                    sectionList.appendChild(newItem);
+
+                    // If it's a skill item, initialize its progress bar
+                    const newSkillBar = newItem.querySelector('.skill-bar');
+                    if (newSkillBar) {
+                        initSkillBar(newSkillBar);
+                    }
+                });
+            }
+
+            function addRemoveButton(item) {
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'control-btn remove-btn';
+                removeBtn.innerHTML = '×';
+                
+                const controls = document.createElement('div');
+                controls.className = 'item-controls';
+                controls.appendChild(removeBtn);
+                
+                item.style.position = 'relative';
+                item.appendChild(controls);
+
+                removeBtn.addEventListener('click', function() {
+                    item.remove();
+                });
+            }
+
+            // Define templates for new items
+            const skillTemplate = `
+                <div class="skill-header">
+                    <span contenteditable="true">New Skill</span>
+                    <span class="skill-percentage">0%</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 0%;"></div></div>
+            `;
+            const experienceTemplate = `
+                <div class="item-header">
+                    <h4 contenteditable="true">New Role</h4>
+                    <span class="date" contenteditable="true">YYYY - YYYY</span>
+                </div>
+                <p class="company" contenteditable="true">Company Name</p>
+                <ul class="job-description">
+                    <li contenteditable="true">Responsibility or achievement.</li>
+                </ul>
+            `;
+            const educationTemplate = `
+                <div class="item-header">
+                    <h4 contenteditable="true">Degree or Certificate</h4>
+                    <span class="date" contenteditable="true">YYYY</span>
+                </div>
+                <p class="institution" contenteditable="true">Institution Name</p>
+            `;
+            const awardTemplate = `
+                <div class="item-header">
+                    <h4 contenteditable="true">Award Name</h4>
+                    <span class="date" contenteditable="true">YYYY</span>
+                </div>
+                <p class="award-description" contenteditable="true">Description of the award.</p>
+            `;
+
+            // Initialize all editable sections
+            setupSectionControls('skills-list', skillTemplate);
+            setupSectionControls('experience-list', experienceTemplate);
+            setupSectionControls('education-list', educationTemplate);
+            setupSectionControls('awards-list', awardTemplate);
+
+            // Make sure links are still clickable even with contenteditable
+            document.querySelectorAll('a[contenteditable="true"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (e.target.isContentEditable) {
+                        // Allow editing when clicking, but follow link on ctrl/cmd+click
+                        if (!e.ctrlKey && !e.metaKey) {
+                            e.preventDefault();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

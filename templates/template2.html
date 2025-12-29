@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Resume - Template 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2e86de;
+      --secondary-color: #54a0ff;
+      --accent-color: #00d2d3;
+      --dark-color: #2f3542;
+      --light-color: #f1f2f6;
+      --text-color: #2f3542;
+      --text-light: #57606f;
+      --border-color: #dfe4ea;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: #f8f9fa;
+      padding: 30px 0;
+    }
+
+    .resume {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 300px;
+      background: var(--dark-color);
+      color: white;
+      padding: 40px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(46, 134, 222, 0.9), rgba(0, 210, 211, 0.8));
+      z-index: 1;
+    }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 10px;
+      margin: 0 auto 30px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      border: 5px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      margin: 30px 0 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 2;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-info {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .contact-item i {
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      color: var(--accent-color);
+    }
+
+    .skills-list {
+      list-style: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .skill-item {
+      margin-bottom: 15px;
+    }
+
+    .skill-name {
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .skill-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-level {
+      height: 100%;
+      background: var(--accent-color);
+      border-radius: 3px;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 50px 40px;
+    }
+
+    .about-me {
+      margin-bottom: 40px;
+    }
+
+    .about-me p {
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .experience-item, .education-item {
+      margin-bottom: 30px;
+      position: relative;
+      padding-left: 30px;
+      border-left: 2px solid var(--border-color);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .item-subtitle {
+      font-weight: 600;
+      color: var(--text-color);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .item-date {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      padding: 3px 10px;
+      background: var(--light-color);
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .item-description {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .item-description ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .item-description li {
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .item-description li::before {
+      content: '•';
+      color: var(--accent-color);
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .resume {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        text-align: center;
+      }
+      
+      .contact-item {
+        justify-content: center;
+      }
+      
+      .main-content {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .item-header {
+        flex-direction: column;
+      }
+      
+      .item-date {
+        margin-top: 5px;
+        display: inline-block;
+      }
+      
+      .experience-item, .education-item {
+        padding-left: 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      
+      .resume {
+        box-shadow: none;
+        min-height: auto;
+      }
+      
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+      <div class="profile-img">
+        <img src="https://via.placeholder.com/200" alt="Profile Photo">
+      </div>
+      <h1 class="name">Sarah Johnson</h1>
+      <p class="title">UX/UI Designer & Developer</p>
+      
+      <div class="contact-info">
+        <h3 class="section-title">Contact</h3>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>sarah.j@example.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>(555) 123-4567</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>San Francisco, CA</span>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-linkedin"></i>
+          <span>linkedin.com/in/sarahj</span>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-github"></i>
+          <span>github.com/sarahj</span>
+        </div>
+      </div>
+      
+      <div class="skills">
+        <h3 class="section-title">Skills</h3>
+        <ul class="skills-list">
+          <li class="skill-item">
+            <div class="skill-name">UI/UX Design</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 90%;"></div>
+            </div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name">Figma & Sketch</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 95%;"></div>
+            </div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name">HTML/CSS</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 85%;"></div>
+            </div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name">JavaScript</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 80%;"></div>
+            </div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name">React</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 75%;"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="languages">
+        <h3 class="section-title">Languages</h3>
+        <ul class="skills-list">
+          <li class="skill-item">
+            <div class="skill-name">English (Native)</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 100%;"></div>
+            </div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name">Spanish (Fluent)</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 80%;"></div>
+            </div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name">French (Intermediate)</div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 50%;"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <section class="about-me">
+        <h2 class="section-title" style="color: var(--primary-color);">About Me</h2>
+        <p>
+          Creative and detail-oriented UX/UI Designer with 5+ years of experience in designing and implementing 
+          user-centered digital experiences. Passionate about creating intuitive and engaging interfaces that 
+          solve real user problems while meeting business objectives.
+        </p>
+        <p>
+          Skilled in user research, wireframing, prototyping, and front-end development. Strong collaborator who 
+          thrives in cross-functional teams to deliver exceptional digital products.
+        </p>
+      </section>
+      
+      <section class="experience">
+        <h2 class="section-title" style="color: var(--primary-color);">Work Experience</h2>
+        
+        <div class="experience-item">
+          <div class="item-header">
+            <h3 class="item-title">Senior UX/UI Designer</h3>
+            <span class="item-date">2020 - Present</span>
+          </div>
+          <span class="item-subtitle">Digital Innovations Inc., San Francisco, CA</span>
+          <div class="item-description">
+            <ul>
+              <li>Lead the redesign of the company's flagship product, resulting in a 35% increase in user engagement</li>
+              <li>Conduct user research and usability testing to inform design decisions and improve user experience</li>
+              <li>Create wireframes, prototypes, and high-fidelity mockups using Figma and Adobe XD</li>
+              <li>Collaborate with developers to ensure accurate implementation of designs</li>
+              <li>Mentor junior designers and establish design system standards</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item">
+          <div class="item-header">
+            <h3 class="item-title">UI/UX Designer</h3>
+            <span class="item-date">2018 - 2020</span>
+          </div>
+          <span class="item-subtitle">Creative Web Solutions, San Jose, CA</span>
+          <div class="item-description">
+            <ul>
+              <li>Designed and prototyped responsive web and mobile applications for various clients</li>
+              <li>Created user flows, information architecture, and interaction designs</li>
+              <li>Worked closely with developers to ensure design consistency and quality</li>
+              <li>Conducted user interviews and usability testing sessions</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item">
+          <div class="item-header">
+            <h3 class="item-title">Junior Web Designer</h3>
+            <span class="item-date">2016 - 2018</span>
+          </div>
+          <span class="item-subtitle">WebCraft Studios, Oakland, CA</span>
+          <div class="item-description">
+            <ul>
+              <li>Assisted in designing websites and web applications</li>
+              <li>Created UI elements, icons, and graphics</li>
+              <li>Helped maintain and update existing client websites</li>
+              <li>Participated in design reviews and brainstorming sessions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      
+      <section class="education">
+        <h2 class="section-title" style="color: var(--primary-color);">Education</h2>
+        
+        <div class="education-item">
+          <div class="item-header">
+            <h3 class="item-title">Master of Fine Arts in Design</h3>
+            <span class="item-date">2014 - 2016</span>
+          </div>
+          <span class="item-subtitle">California College of the Arts, San Francisco, CA</span>
+          <div class="item-description">
+            Focus on Interaction Design and User Experience
+          </div>
+        </div>
+        
+        <div class="education-item">
+          <div class="item-header">
+            <h3 class="item-title">Bachelor of Arts in Graphic Design</h3>
+            <span class="item-date">2010 - 2014</span>
+          </div>
+          <span class="item-subtitle">University of California, Los Angeles</span>
+          <div class="item-description">
+            Minor in Computer Science
+          </div>
+        </div>
+      </section>
+      
+      <section class="projects no-print">
+        <h2 class="section-title" style="color: var(--primary-color);">Featured Projects</h2>
+        
+        <div class="project-item">
+          <h3 class="item-title">E-commerce Platform Redesign</h3>
+          <div class="item-description">
+            Led the redesign of a major e-commerce platform, improving conversion rates by 28% through enhanced 
+            user experience and streamlined checkout process.
+          </div>
+        </div>
+        
+        <div class="project-item">
+          <h3 class="item-title">Mobile Banking App</h3>
+          <div class="item-description">
+            Designed an intuitive mobile banking application with a focus on accessibility and ease of use, 
+            resulting in a 4.8/5 user satisfaction rating.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  
+  <!-- Print Button -->
+  <div class="no-print" style="text-align: center; padding: 20px 0; background: #f9f9f9; border-top: 1px solid #eee; max-width: 1000px; margin: 0 auto;">
+    <button onclick="window.print()" style="padding: 10px 25px; background: var(--primary-color); color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: background 0.3s;">
+      <i class="fas fa-print"></i> Print Resume
+    </button>
+  </div>
+  
+  <script>
+    // Add any interactive functionality here
+    document.addEventListener('DOMContentLoaded', function() {
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
